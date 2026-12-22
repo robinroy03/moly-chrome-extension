@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>Blocked</title>
+    <link rel="icon" href="icons/moly-32.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="wall.css">
+    <script type="module" src="src/wall.js"></script>
+  </head>
+  <body>
+    <main id="wall" hidden>
+      <div class="icon">
+        <img id="icon" alt="" width="84" height="84">
+        <span class="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 11h13v9.5h-13zM8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+      </div>
+      <h1 id="title">Blocked.</h1>
+      <p id="wait" class="muted" role="status"></p>
+      <p id="hint" class="muted">The minutes come back as older use leaves the window.</p>
+      <button id="leave" type="button" class="pill">
+        Go to a new tab
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5l7 7-7 7"/></svg></span>
+      </button>
+      <button id="back" type="button" class="pill" hidden>
+        <b id="back-label"></b>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5l7 7-7 7"/></svg></span>
+      </button>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,3 @@
+{
+  "example.com": { "allowMin": 5, "windowMin": 120 }
+}

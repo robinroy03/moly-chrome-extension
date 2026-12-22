@@ -1,0 +1,7 @@
+node_modules/
+test-results/
+playwright-report/
+.DS_Store
+
+# Sites to start with on this machine (see README, "Starting with a list")
+extension/seed.json

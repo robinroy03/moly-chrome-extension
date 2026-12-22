@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Moly</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="popup.css">
+    <script type="module" src="src/popup.js"></script>
+  </head>
+  <body>
+    <header>
+      <img src="icons/moly.svg" alt="" width="30" height="30">
+      <h1>Moly</h1>
+    </header>
+
+    <main id="home" hidden>
+      <div class="heading">
+        <h2>Blocked sites</h2>
+        <span id="count" class="muted"></span>
+      </div>
+      <p id="empty" class="muted">No sites yet. Give one a few minutes in any few hours, and Moly walls it once they're spent.</p>
+      <ul id="sites"></ul>
+      <div class="foot">
+        <button id="add" type="button" class="pill">
+          Block a site
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+        </button>
+      </div>
+    </main>
+
+    <form id="editor" novalidate hidden>
+      <h2 id="editor-title">Block a site</h2>
+      <label id="site-field" class="field">
+        <span class="muted">Site</span>
+        <input id="site" type="text" placeholder="reddit.com" autocomplete="off" spellcheck="false">
+      </label>
+      <div class="limit">
+        <span>Allow</span>
+        <input id="allow" type="number" min="1" step="1" aria-label="Minutes allowed">
+        <span>minutes</span>
+        <span>in any</span>
+        <input id="window" type="number" min="1" step="1" aria-label="Window length">
+        <select id="unit" aria-label="Window unit">
+          <option value="1">minutes</option>
+          <option value="60">hours</option>
+          <option value="1440">days</option>
+        </select>
+      </div>
+      <p id="problem" class="danger" role="alert"></p>
+      <div class="actions">
+        <button id="remove" type="button" class="danger">Remove</button>
+        <button id="cancel" type="button">Cancel</button>
+        <button type="submit" class="ok">Save</button>
+      </div>
+    </form>
+
+    <template id="row">
+      <li>
+        <button type="button" class="row">
+          <img alt="" width="32" height="32">
+          <span class="about">
+            <strong class="name"></strong>
+            <span class="state"></span>
+            <span class="bar"><span></span></span>
+            <span class="rule muted"></span>
+          </span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5l7 7-7 7"/></svg>
+        </button>
+      </li>
+    </template>
+  </body>
+</html>

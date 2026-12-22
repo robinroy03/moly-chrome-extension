@@ -1,0 +1,108 @@
+/* Moly's look: the app's colours (res/values/colors.xml) and its two fonts. */
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("fonts/instrument-serif.ttf");
+}
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: italic;
+  src: url("fonts/instrument-serif-italic.ttf");
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-weight: 200 800;
+  src: url("fonts/plus-jakarta-sans.ttf");
+}
+
+:root {
+  color-scheme: light dark;
+  --canvas: light-dark(#f3efe6, #18181a);
+  --surface: light-dark(#fbf8f3, #232326);
+  --surface-alt: light-dark(#efe6d6, #2e2e32);
+  --ink: light-dark(#1c1915, #f5f2ea);
+  --on-ink: light-dark(#f7f4ee, #18181a);
+  --muted: light-dark(#726b60, #a39e93);
+  --line: light-dark(#ddd4c4, #3a3a3e);
+  --accent: light-dark(#1a8f64, #5ed6a0);
+  --danger: light-dark(#c4474c, #f08b8f);
+  --serif: "Instrument Serif", serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  /* biome-ignore lint/complexity/noImportantStyles: hidden wins over any display */
+  display: none !important;
+}
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font:
+    14px / 1.45 "Plus Jakarta Sans",
+    sans-serif;
+}
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+h1,
+h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+svg {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The app's main button: a pill with its icon in a circle. */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 6px 6px 22px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--on-ink);
+  font-weight: 600;
+}
+.pill span {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--on-ink) 14%, transparent);
+  font-size: 18px;
+}
+.muted {
+  color: var(--muted);
+}
+.danger {
+  color: var(--danger);
+}

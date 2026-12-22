@@ -1,0 +1,11 @@
+#!/bin/sh
+# Lint, types and unit tests before every commit; a failure blocks it.
+# `pnpm install` switches this on. The browser tests run in CI.
+if [ ! -d node_modules ]; then
+  echo "pre-commit: run pnpm install first. Commit blocked."
+  exit 1
+fi
+pnpm --silent check || {
+  echo "pre-commit: checks failed. Commit blocked."
+  exit 1
+}
