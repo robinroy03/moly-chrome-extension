@@ -10,9 +10,36 @@
   The browser sibling of <a href="https://trymoly.com">Moly</a>, the Android app.
 </p>
 
-Give each site a limit, like 5 minutes in any 2 hours. Spend it and the site
-is walled until the minutes come back. The window keeps moving: as old use
-slides out the back, those minutes return, so there's no midnight reset.
+<p align="center">
+  <img src="public/wall.png" alt="youtube.com is blocked. Try again in 21 minutes." width="760">
+</p>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="public/popup.png" alt="The popup: four limited sites, one of them blocked">
+      <h3 align="center">Every site at a glance</h3>
+      <p align="center">What's left, what's spent, and when it's back.</p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="public/limit.png" alt="A site's limit: allow 15 minutes in any 3 hours">
+      <h3 align="center">A limit for each site</h3>
+      <p align="center">So many minutes in any so many hours.</p>
+    </td>
+  </tr>
+</table>
+
+<h3 align="center">What's a rolling window?</h3>
+
+<p align="center">
+  <img src="public/rolling-window.gif" alt="5 minutes in any 2 hours: used minutes slide out of the window and come back" width="420">
+</p>
+
+<p align="center">
+  A limit like 5 minutes in any 2 hours is a window that keeps moving.
+  <br>
+  As old use slides out the back, those minutes come back, so there's no midnight reset to burn through in one sitting.
+</p>
 
 ## Install
 

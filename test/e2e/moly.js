@@ -43,12 +43,14 @@ class Moly {
         [[now - endedMs - usedMs, now - endedMs]],
       ]),
     );
-    await this.worker.evaluate((state) => chrome.storage.local.set(state), {
-      rules,
-      usage,
-      spent,
-      open: null,
-    });
+    const state = { rules, usage, spent, open: null };
+    // A step already under way would write its older state over this one, so
+    // it's written until it stays.
+    await expect(async () => {
+      await this.worker.evaluate((s) => chrome.storage.local.set(s), state);
+      await new Promise((done) => setTimeout(done, 150));
+      expect((await this.state()).rules).toEqual(rules);
+    }).toPass({ timeout: 5000 });
   }
 
   /** The popup's page, in a tab. */
